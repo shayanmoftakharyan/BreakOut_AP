@@ -2,8 +2,7 @@ package view;
 
 import acm.graphics.GRect;
 import acm.program.GraphicsProgram;
-
-
+import controller.PaddleController;
 import model.Paddle;
 
 public class Canvas extends GraphicsProgram {
@@ -24,6 +23,8 @@ public class Canvas extends GraphicsProgram {
         GRect paddleView = new GRect(paddle.getX(), paddle.getY(),
                                      paddle.getWidth(), paddle.getHeight());
         paddleView.setFilled(true);
+        addKeyListeners(new PaddleController(paddle, paddleView));
+        
         add(paddleView);
     }
 }
