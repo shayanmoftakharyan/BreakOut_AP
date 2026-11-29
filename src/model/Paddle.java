@@ -1,11 +1,13 @@
 package model;
 
 public class Paddle {
-    private double x;
+    private double x = 350 ;
     private final double dx = 8;
     private final double y = 545;
     private final double width = 100;
-    private final double height = 15; 
+    private final double height = 15;
+
+
 
     public void moveLeft() {
         x -= dx;
@@ -34,5 +36,5 @@ public class Paddle {
     public double getDx() {
         return dx;
     }
-    
+
 }

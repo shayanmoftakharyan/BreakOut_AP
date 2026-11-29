@@ -21,7 +21,7 @@ public class Canvas extends GraphicsProgram {
 
         Paddle paddle = new Paddle();
 
-        GRect paddleView = new GRect(paddle.getX()-paddle.getWidth(), paddle.getY()-paddle.getHeight(),
+        GRect paddleView = new GRect(paddle.getX(), paddle.getY(),
                                      paddle.getWidth(), paddle.getHeight());
         paddleView.setFilled(true);
         add(paddleView);
