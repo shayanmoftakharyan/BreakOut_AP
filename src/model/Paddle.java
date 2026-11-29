@@ -1,0 +1,38 @@
+package model;
+
+public class Paddle {
+    private double x;
+    private final double dx = 8;
+    private final double y = 545;
+    private final double width = 100;
+    private final double height = 15; 
+
+    public void moveLeft() {
+        x -= dx;
+    }
+
+    public void moveRight() {
+        x += dx;
+    }
+
+    public double getX() {
+        return x;
+    }
+
+    public double getY() {
+        return y;
+    }
+
+    public double getWidth() {
+        return width;
+    }
+
+    public double getHeight() {
+        return height;
+    }
+
+    public double getDx() {
+        return dx;
+    }
+    
+}
