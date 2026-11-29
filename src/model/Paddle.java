@@ -10,11 +10,15 @@ public class Paddle {
 
 
     public void moveLeft() {
-        x -= dx;
+        if (x - dx > 0) {
+            x -= dx;
+        }
     }
 
     public void moveRight() {
-        x += dx;
+        if (x + dx < 700) {
+            x += dx;
+        }
     }
 
     public double getX() {
