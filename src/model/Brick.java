@@ -38,7 +38,4 @@ public class Brick {
     public void hit() {
         this.disrupted = true;
     }
-
-
-
 }
