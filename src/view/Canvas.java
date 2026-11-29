@@ -21,6 +21,14 @@ public class Canvas extends GraphicsProgram {
     public  void run() {
 
         //Paddle
+        createPaddle();
+
+        //Bricks
+        createBricks();
+
+    }
+
+    public void createPaddle() {
         Paddle paddle = new Paddle();
 
         GRect paddleView = new GRect(paddle.getX(), paddle.getY(),
@@ -29,10 +37,6 @@ public class Canvas extends GraphicsProgram {
         addKeyListeners(new PaddleController(paddle, paddleView));
 
         add(paddleView);
-
-        //Bricks
-        createBricks();
-
     }
 
     public void createBricks() {
