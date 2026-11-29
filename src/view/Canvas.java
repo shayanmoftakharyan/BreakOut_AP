@@ -3,6 +3,8 @@ package view;
 import acm.graphics.GRect;
 import acm.program.GraphicsProgram;
 import controller.PaddleController;
+import java.util.ArrayList;
+import model.Brick;
 import model.Paddle;
 
 public class Canvas extends GraphicsProgram {
@@ -18,13 +20,34 @@ public class Canvas extends GraphicsProgram {
     @Override 
     public  void run() {
 
+        //Paddle
         Paddle paddle = new Paddle();
 
         GRect paddleView = new GRect(paddle.getX(), paddle.getY(),
                                      paddle.getWidth(), paddle.getHeight());
         paddleView.setFilled(true);
         addKeyListeners(new PaddleController(paddle, paddleView));
-        
+
         add(paddleView);
+
+        //Bricks
+        createBricks();
+
+    }
+
+    public void createBricks() {
+        ArrayList<Brick> brickList = new ArrayList<>();
+        ArrayList<GRect> brickListView = new ArrayList<>();
+        for (int i = 0; i < 5; i++) {
+            for (int j = 0; j < 8; j++) {
+                Brick brick = new Brick(i, j);
+                GRect brickView = new GRect(brick.getX(), brick.getY(),
+                brick.getWidth(), brick.getHeight());
+                brickView.setFilled(true);
+                add(brickView);
+                brickList.add(brick);
+                brickListView.add(brickView);
+            }
+        }
     }
 }
