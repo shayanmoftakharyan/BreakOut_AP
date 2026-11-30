@@ -6,6 +6,8 @@ import acm.graphics.GOval;
 import acm.graphics.GRect;
 import acm.program.GraphicsProgram;
 import controller.PaddleController;
+
+import java.security.PrivateKey;
 import java.util.ArrayList;
 
 import model.Ball;
@@ -25,7 +27,10 @@ public class Canvas extends GraphicsProgram {
     private Ball ball;
     private GOval ballView;
     private GLabel livesLabel;
+    private GLabel ScoreLabel;
     private Game game = new Game();
+    private ArrayList<Brick> brickList = new ArrayList<>();
+    private ArrayList<GRect> brickListView = new ArrayList<>();
 
     @Override 
     public void init() {
@@ -45,29 +50,36 @@ public class Canvas extends GraphicsProgram {
         //Ball
         createBall();
 
+        //Bricks
+        createBricks();
+
         addKeyListeners(new PaddleController(paddle, paddleView, ball, ballView));
         BallController ballController =
-        new BallController(ball, paddle, game, ballView, paddleView, getWidth(), getHeight(), 35);
+        new BallController(ball, paddle, game, ballView, paddleView, brickList, brickListView,
+                        getWidth(), getHeight(), 35);
+
         addKeyListeners(ballController);
 
         livesLabel = new GLabel("Lives: " + game.getLives(), 39, 25);
         livesLabel.setFont("SansSerif-18");
         add(livesLabel);
 
+        ScoreLabel = new GLabel("Scores: " + game.getScore(), 600, 25);
+        ScoreLabel.setFont("SansSerif-18");
+        add(ScoreLabel);
+
         while (!game.isGameover()) {
             if (ball.isLaunched()) {
                 ballController.tick();
             }
             livesLabel.setLabel("Lives: " + game.getLives());
+            ScoreLabel.setLabel("Scores: " + game.getScore());
             pause(16);
         }
 
         GLabel over = new GLabel("Game Over");
         over.setFont("SansSerif-36");
         add(over, (getWidth() - over.getWidth()) / 2, getHeight() / 2);
-
-        //Bricks
-        //createBricks();
     }
 
     public void createPaddle() {
@@ -94,8 +106,8 @@ public class Canvas extends GraphicsProgram {
     }
 
     public void createBricks() {
-        ArrayList<Brick> brickList = new ArrayList<>();
-        ArrayList<GRect> brickListView = new ArrayList<>();
+        brickList = new ArrayList<>();
+        brickListView = new ArrayList<>();
         for (int i = 0; i < 5; i++) {
             for (int j = 0; j < 8; j++) {
                 Brick brick = new Brick(i, j);
