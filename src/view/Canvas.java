@@ -1,10 +1,13 @@
 package view;
 
 import acm.graphics.GLine;
+import acm.graphics.GOval;
 import acm.graphics.GRect;
 import acm.program.GraphicsProgram;
 import controller.PaddleController;
 import java.util.ArrayList;
+
+import model.Ball;
 import model.Brick;
 import model.Paddle;
 
@@ -12,6 +15,12 @@ public class Canvas extends GraphicsProgram {
 
     private static final int WINDOW_WIDTH = 816;
     private static final int WINDOW_HEIGHT = 662;
+
+    // Fields: every method of Canvas can use them
+    private Paddle paddle;
+    private GRect paddleView;
+    private Ball ball;
+    private GOval ballView;
 
     @Override 
     public void init() {
@@ -28,20 +37,36 @@ public class Canvas extends GraphicsProgram {
         //Paddle
         createPaddle();
 
-        //Bricks
-        createBricks();
+        //Ball
+        createBall();
 
+        addKeyListeners(new PaddleController(paddle, paddleView, ball, ballView));
+
+        //Bricks
+        //createBricks();
     }
 
     public void createPaddle() {
-        Paddle paddle = new Paddle();
+        paddle = new Paddle();
 
-        GRect paddleView = new GRect(paddle.getX(), paddle.getY(),
+        paddleView = new GRect(paddle.getX(), paddle.getY(),
                                      paddle.getWidth(), paddle.getHeight());
         paddleView.setFilled(true);
-        addKeyListeners(new PaddleController(paddle, paddleView));
 
         add(paddleView);
+    }
+
+    public void createBall() {
+        ball = new Ball();
+
+        ball.setPosition(paddle.getX() + paddle.getWidth() / 2,
+                 paddle.getY() - ball.getRadius());
+        
+        double r = ball.getRadius();
+        ballView = new GOval(ball.getX() - r, ball.getY() - r, 2 * r, 2 * r);
+
+        ballView.setFilled(true);
+        add(ballView);
     }
 
     public void createBricks() {
