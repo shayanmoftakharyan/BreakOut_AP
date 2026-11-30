@@ -7,7 +7,6 @@ import acm.graphics.GRect;
 import acm.program.GraphicsProgram;
 import controller.PaddleController;
 
-import java.security.PrivateKey;
 import java.util.ArrayList;
 
 import model.Ball;
