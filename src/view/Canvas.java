@@ -1,5 +1,6 @@
 package view;
 
+import acm.graphics.GLine;
 import acm.graphics.GRect;
 import acm.program.GraphicsProgram;
 import controller.PaddleController;
@@ -19,6 +20,10 @@ public class Canvas extends GraphicsProgram {
 
     @Override 
     public  void run() {
+
+        //NavBar
+        GLine line = new GLine(0, 35, getWidth(), 35);
+        add(line);
 
         //Paddle
         createPaddle();
