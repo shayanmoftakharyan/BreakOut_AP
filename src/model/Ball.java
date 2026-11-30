@@ -34,6 +34,14 @@ public class Ball {
         vy = -vy;
     }
 
+    public void setVx(double vx) {
+        this.vx = vx;
+    }
+
+    public void setVy(double vy) {
+        this.vy = vy;
+    }
+
     public int getRadius() {
         return radius;
     }

@@ -43,7 +43,7 @@ public class Canvas extends GraphicsProgram {
 
         addKeyListeners(new PaddleController(paddle, paddleView, ball, ballView));
         BallController ballController =
-        new BallController(ball, ballView, getWidth(), 35);
+        new BallController(ball, paddle, ballView, getWidth(), 35);
         addKeyListeners(ballController);
 
         while (true) {
