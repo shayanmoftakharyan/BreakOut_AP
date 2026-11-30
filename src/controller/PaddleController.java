@@ -30,7 +30,9 @@ public class PaddleController extends KeyAdapter {
             paddle.moveRight();
         }
         paddleView.setLocation(paddle.getX(), paddle.getY());
-        placeBallOnPaddle();
+        if(!ball.isLaunched()) {
+            placeBallOnPaddle();
+        }
     }
 
     private void placeBallOnPaddle() {

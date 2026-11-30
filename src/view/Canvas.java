@@ -10,6 +10,7 @@ import java.util.ArrayList;
 import model.Ball;
 import model.Brick;
 import model.Paddle;
+import controller.BallController;
 
 public class Canvas extends GraphicsProgram {
 
@@ -28,7 +29,7 @@ public class Canvas extends GraphicsProgram {
     }
 
     @Override 
-    public  void run() {
+    public void run() {
 
         //NavBar
         GLine line = new GLine(0, 35, getWidth(), 35);
@@ -41,7 +42,17 @@ public class Canvas extends GraphicsProgram {
         createBall();
 
         addKeyListeners(new PaddleController(paddle, paddleView, ball, ballView));
+        BallController ballController =
+        new BallController(ball, ballView, getWidth(), 35);
+        addKeyListeners(ballController);
 
+        while (true) {
+            if (ball.isLaunched()) {
+            ballController.tick();
+            }
+        pause(16);   // about 60 frames per second
+        }
+        
         //Bricks
         //createBricks();
     }
