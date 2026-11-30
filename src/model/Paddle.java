@@ -21,6 +21,10 @@ public class Paddle {
         }
     }
 
+    public void reset() {
+        x = 350;
+    }
+    
     public double getX() {
         return x;
     }

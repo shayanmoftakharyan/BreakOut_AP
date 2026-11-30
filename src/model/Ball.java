@@ -42,6 +42,12 @@ public class Ball {
         this.vy = vy;
     }
 
+    public void reset() {
+        launched = false;
+        vx = 0;
+        vy = 0;
+    }
+
     public int getRadius() {
         return radius;
     }

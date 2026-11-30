@@ -1,5 +1,6 @@
 package view;
 
+import acm.graphics.GLabel;
 import acm.graphics.GLine;
 import acm.graphics.GOval;
 import acm.graphics.GRect;
@@ -10,6 +11,7 @@ import java.util.ArrayList;
 import model.Ball;
 import model.Brick;
 import model.Paddle;
+import model.Game;
 import controller.BallController;
 
 public class Canvas extends GraphicsProgram {
@@ -22,6 +24,8 @@ public class Canvas extends GraphicsProgram {
     private GRect paddleView;
     private Ball ball;
     private GOval ballView;
+    private GLabel livesLabel;
+    private Game game = new Game();
 
     @Override 
     public void init() {
@@ -43,16 +47,25 @@ public class Canvas extends GraphicsProgram {
 
         addKeyListeners(new PaddleController(paddle, paddleView, ball, ballView));
         BallController ballController =
-        new BallController(ball, paddle, ballView, getWidth(), 35);
+        new BallController(ball, paddle, game, ballView, paddleView, getWidth(), getHeight(), 35);
         addKeyListeners(ballController);
 
-        while (true) {
+        livesLabel = new GLabel("Lives: " + game.getLives(), 39, 25);
+        livesLabel.setFont("SansSerif-18");
+        add(livesLabel);
+
+        while (!game.isGameover()) {
             if (ball.isLaunched()) {
-            ballController.tick();
+                ballController.tick();
             }
-        pause(16);   // about 60 frames per second
+            livesLabel.setLabel("Lives: " + game.getLives());
+            pause(16);
         }
-        
+
+        GLabel over = new GLabel("Game Over");
+        over.setFont("SansSerif-36");
+        add(over, (getWidth() - over.getWidth()) / 2, getHeight() / 2);
+
         //Bricks
         //createBricks();
     }

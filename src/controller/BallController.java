@@ -4,22 +4,30 @@ import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 
 import acm.graphics.GOval;
+import acm.graphics.GRect;
 import model.Ball;
 import model.Paddle;
+import model.Game;
 
 public class BallController extends KeyAdapter {
     private Ball ball;
     private Paddle paddle;
+    private Game game;
     private GOval ballView;
+    private GRect paddleView;
     private double canvasWidth;
+    private double canvasHeight;
     private double topLimit;
 
-    public BallController(Ball ball, Paddle paddle, GOval ballView,
-                          double canvasWidth, double topLimit) {
+    public BallController(Ball ball, Paddle paddle, Game game, GOval ballView, GRect paddleView,
+                          double canvasWidth, double canvasHeight, double topLimit) {
         this.ball = ball;
         this.paddle = paddle;
+        this.game = game;
         this.ballView = ballView;
+        this.paddleView = paddleView;
         this.canvasWidth = canvasWidth;
+        this.canvasHeight = canvasHeight;
         this.topLimit = topLimit;
     }
 
@@ -47,6 +55,21 @@ public class BallController extends KeyAdapter {
         ball.setVy(-Math.abs(speed * Math.cos(angle)));
     }
 
+    //reset
+    public void placeBallOnPaddle() {
+        double r = ball.getRadius();
+        ball.setPosition(paddle.getX() + paddle.getWidth() / 2,
+            paddle.getY() - r);
+        ballView.setLocation(ball.getX() - r, ball.getY() - r);
+    }
+
+    private void resetRound() {
+        paddle.reset();
+        ball.reset();
+        paddleView.setLocation(paddle.getX(), paddle.getY());  // this line was missing
+        placeBallOnPaddle();
+    }
+
     // One frame: move, bounce off walls, update the oval
     public void tick() {
         ball.move();
@@ -71,6 +94,12 @@ public class BallController extends KeyAdapter {
 
         if (ball.getVy() > 0 && overlapsX && overlapsY) {
             bounceOffPaddle();
+        }
+
+        //Bounceoff the bottom line
+        if (ball.getY() - r > canvasHeight) {
+            game.lose();
+            resetRound();
         }
 
     }
