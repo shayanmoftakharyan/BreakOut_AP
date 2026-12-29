@@ -4,7 +4,7 @@ public class Ball {
     private double x, y;
     private double vx = 0;
     private double vy = 0;
-    private final int radius = 16;
+    private final int radius = Rules.RADIUS;
     private boolean launched = false;
 
     public void setPosition(double x, double y) {

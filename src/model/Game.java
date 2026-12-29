@@ -2,7 +2,7 @@ package model;
 
 
 public class Game {
-    private int lives = 3;
+    private int lives = Rules.LIVES;
     private boolean isGameover = false;
     private int score = 0;
 
@@ -16,7 +16,7 @@ public class Game {
 
     public void reset() {
         score = 0;
-        lives = 3;
+        lives = Rules.LIVES;
         isGameover = false;
     }
 
