@@ -8,3 +8,12 @@ out/
 # Operating system files
 .DS_Store
 Thumbs.db
+
+*.db
+*.db-*
+saves/*.ser
+saves/*.tmp
+highscore.txt
+*.log
+.idea/
+.vscode/*.local.json
