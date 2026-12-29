@@ -1,18 +1,18 @@
 package model;
 
 public class Brick {
-    private final double width = 85;
-    private final double height = 25;
+    private final double width = Rules.BRICK_W;
+    private final double height = Rules.BRICK_H;
     private int r, c;
     private double x, y;
     private boolean disrupted;
 
-    //Constructore
+    // Row and column are zero-based.
     public Brick(int row, int column) {
         this.r = row;
         this.c = column;
-        x = 39 + (c * 91);
-        y = 60 + (r * 31);
+        x = Rules.LEFT + c * (width + Rules.GAP);
+        y = Rules.TOP + r * (height + Rules.GAP);
     }
 
     public double getX() {
